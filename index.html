@@ -1,2 +1,225 @@
-# Her-Path
-CST 190 Project 1
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#a72c3d">
+  <meta name="description" content="Her Path brings together STEM learning, career inspiration and support resources for women and girls.">
+  <title>Her Path | Find your next step</title>
+  <style>
+    :root {
+      --wine: #842536;
+      --red: #a72c3d;
+      --rose: #f8e9e8;
+      --blush: #fff8f5;
+      --ink: #292325;
+      --muted: #665c60;
+      --white: #fff;
+      --line: #eadcda;
+      --shadow: 0 18px 50px rgba(77, 26, 35, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--blush);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #e3a849; outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { background: var(--wine); color: white; font-size: .82rem; }
+    .topbar-inner { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; }
+    .topbar a { text-underline-offset: 3px; }
+    header { background: rgba(255,248,245,.96); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--wine); font-weight: 800; font-size: 1.25rem; letter-spacing: -.04em; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 13px 13px 13px 4px; display: grid; place-items: center; background: var(--red); color: white; font-family: Georgia, serif; font-size: 1.4rem; font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: #4b4144; font-weight: 650; font-size: .92rem; text-decoration: none; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 12px 20px; background: var(--red); color: white !important; text-decoration: none; font-weight: 750; box-shadow: 0 8px 18px rgba(167,44,61,.17); }
+    .nav-cta:hover, .button:hover { background: var(--wine); }
+    .hero { padding: 66px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 56px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--red); font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: currentColor; }
+    h1 { margin: 18px 0 18px; max-width: 650px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 6vw, 5.2rem); line-height: .99; letter-spacing: -.055em; font-weight: 500; }
+    h1 em { color: var(--red); font-weight: 500; }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+    .button.secondary { background: transparent; color: var(--wine) !important; border: 1px solid #c9828b; box-shadow: none; }
+    .button.secondary:hover { background: var(--rose); }
+    .microcopy { margin-top: 18px; color: #75696c; font-size: .82rem; }
+    .visual { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .orb { position: absolute; width: 365px; height: 365px; border-radius: 50%; background: #f3d9d8; right: 8%; top: 7%; }
+    .orb::before { content: ""; position: absolute; width: 150px; height: 150px; border: 1px solid rgba(132,37,54,.22); border-radius: 50%; right: -28px; top: 20px; }
+    .orb::after { content: ""; position: absolute; width: 92px; height: 92px; background: #e8b8b6; border-radius: 50%; left: -15px; bottom: 32px; }
+    .path-card { z-index: 1; position: relative; width: min(380px, 90%); padding: 28px; background: white; border: 1px solid #f0e4e1; border-radius: 24px; box-shadow: var(--shadow); transform: rotate(-2deg); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: .78rem; }
+    .card-label { padding: 5px 10px; background: #f9eeee; color: var(--wine); border-radius: 999px; font-weight: 750; }
+    .path-card h2 { margin: 22px 0 7px; color: var(--wine); font-family: Georgia, serif; font-size: 1.8rem; line-height: 1.15; }
+    .path-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .steps { margin-top: 24px; display: grid; gap: 12px; }
+    .step { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 14px; font-weight: 700; font-size: .88rem; }
+    .step-icon { display: grid; place-items: center; flex: 0 0 34px; height: 34px; border-radius: 11px; background: var(--rose); color: var(--red); font-size: 1rem; }
+    .float-note { z-index: 2; position: absolute; right: 0; bottom: 34px; width: 190px; padding: 15px 17px; border-radius: 16px; background: var(--wine); color: white; box-shadow: var(--shadow); font-family: Georgia, serif; font-size: 1rem; transform: rotate(3deg); }
+    .float-note small { display: block; margin-top: 5px; color: #f0cdd0; font-family: inherit; font-size: .72rem; }
+    .section { padding: 72px 0; }
+    .section.white { background: white; }
+    .section-head { max-width: 640px; margin-bottom: 30px; }
+    .section h2 { margin: 10px 0 10px; color: var(--wine); font-family: Georgia, serif; font-weight: 500; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -.035em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .tile { padding: 24px; background: var(--blush); border: 1px solid var(--line); border-radius: 18px; }
+    .tile-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--rose); color: var(--wine); font-size: 1.25rem; }
+    .tile h3 { margin: 17px 0 7px; color: var(--wine); font-family: Georgia, serif; font-size: 1.35rem; }
+    .tile p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .tile a { display: inline-block; margin-top: 16px; color: var(--red); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .support { display: grid; grid-template-columns: .85fr 1.15fr; gap: 40px; align-items: center; padding: 34px; border-radius: 24px; background: #f7e7e6; }
+    .support h2 { margin-top: 10px; }
+    .support p { color: #54484b; }
+    .support-box { padding: 22px; background: white; border-radius: 18px; border: 1px solid #ecd6d5; }
+    .support-box h3 { margin: 0 0 8px; color: var(--wine); font-family: Georgia, serif; font-size: 1.35rem; }
+    .support-box p { margin: 0; font-size: .9rem; }
+    .resource-link { display: inline-flex; margin-top: 16px; color: var(--wine); font-weight: 750; text-underline-offset: 3px; }
+    .closing { padding: 58px 0; text-align: center; }
+    .closing p { max-width: 560px; margin: 0 auto 23px; color: var(--muted); }
+    footer { padding: 28px 0; background: #3d2429; color: #f8eeee; font-size: .84rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; align-items: center; }
+    footer p { margin: 0; color: #e3cdd0; }
+    footer a { color: white; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 30px, 560px); }
+      .topbar-inner { font-size: .74rem; }
+      .nav { min-height: 68px; }
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-cta { padding: 10px 15px; font-size: .84rem; }
+      .hero { padding: 48px 0 54px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 12px; }
+      .visual { min-height: 390px; }
+      .orb { width: 310px; height: 310px; right: 10%; }
+      .float-note { right: 0; bottom: 15px; }
+      .tiles { grid-template-columns: 1fr; }
+      .section { padding: 54px 0; }
+      .support { grid-template-columns: 1fr; padding: 24px; gap: 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>A welcoming space to learn, connect and find your next step.</span>
+      <a href="#support">Support resources</a>
+    </div>
+  </div>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Her Path home"><span class="brand-mark" aria-hidden="true">H</span>Her Path</a>
+      <div class="nav-links">
+        <a href="#explore">Explore</a>
+        <a href="#community">Community</a>
+        <a href="#support">Support</a>
+        <a class="nav-cta" href="#explore">Find your path</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">A place to grow</span>
+          <h1>Your future has <em>room</em> to grow.</h1>
+          <p class="hero-copy">Discover learning resources, career possibilities and stories from women in STEM. Find encouragement, useful information and a community for the next step in your journey.</p>
+          <div class="hero-actions">
+            <a class="button" href="#explore">Explore opportunities <span aria-hidden="true">&nbsp;→</span></a>
+            <a class="button secondary" href="#support">Find support</a>
+          </div>
+          <p class="microcopy">A student concept focused on access, confidence and connection.</p>
+        </div>
+        <div class="visual" aria-label="Illustration of a learning and career pathway">
+          <div class="orb" aria-hidden="true"></div>
+          <div class="path-card">
+            <div class="card-top"><span>Your next chapter</span><span class="card-label">START HERE</span></div>
+            <h2>Small steps can open big doors.</h2>
+            <p>Explore the possibilities at your own pace.</p>
+            <div class="steps">
+              <div class="step"><span class="step-icon" aria-hidden="true">✦</span><span>Discover a field that interests you</span></div>
+              <div class="step"><span class="step-icon" aria-hidden="true">↗</span><span>Find learning and career resources</span></div>
+              <div class="step"><span class="step-icon" aria-hidden="true">♡</span><span>Connect with stories and support</span></div>
+            </div>
+          </div>
+          <div class="float-note">There is more than one way to get there.<small>Keep exploring. Your path is yours.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="explore">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Explore Her Path</span>
+          <h2>Resources for the path ahead.</h2>
+          <p>Start with what you need today. Come back whenever you are ready for another step.</p>
+        </div>
+        <div class="tiles">
+          <article class="tile"><div class="tile-icon" aria-hidden="true">✳</div><h3>Learn</h3><p>Find study ideas, learning materials and ways to build skills in science, technology, engineering and mathematics.</p><a href="#community">Explore learning →</a></article>
+          <article class="tile"><div class="tile-icon" aria-hidden="true">↗</div><h3>Plan your career</h3><p>Explore career pathways, scholarships, internships and practical advice for your next move.</p><a href="#community">Explore opportunities →</a></article>
+          <article class="tile"><div class="tile-icon" aria-hidden="true">♡</div><h3>Find connection</h3><p>Read experiences from women in STEM and discover ideas for mentorship and peer support.</p><a href="#community">Meet the community →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">You belong here</span>
+          <h2>Many experiences. Many ways forward.</h2>
+          <p>Her Path aims to make useful information easier to find and help women and girls imagine what could be possible in STEM.</p>
+        </div>
+        <div class="tiles">
+          <article class="tile"><div class="tile-icon" aria-hidden="true">01</div><h3>See what’s possible</h3><p>Explore stories and pathways shared by women working and studying in STEM.</p></article>
+          <article class="tile"><div class="tile-icon" aria-hidden="true">02</div><h3>Find useful information</h3><p>Bring learning and career resources together in one clear, approachable place.</p></article>
+          <article class="tile"><div class="tile-icon" aria-hidden="true">03</div><h3>Choose your next step</h3><p>Save ideas for later and move forward at a pace that feels right for you.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="support">
+      <div class="wrap support">
+        <div>
+          <span class="eyebrow">Support matters</span>
+          <h2>Looking for help or a safe place to start?</h2>
+          <p>Finding support can take courage. This concept is designed to make support information easier to reach and understand.</p>
+        </div>
+        <div class="support-box">
+          <h3>Support resources</h3>
+          <p>This prototype does not provide crisis support or collect personal information. If you need help, contact a trusted local support service or emergency service in your area. In a real release, links and contact details would be verified with recognised support organisations and reviewed regularly.</p>
+          <a class="resource-link" href="#footer">About this student prototype ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <span class="eyebrow">Your journey, your pace</span>
+        <h2>Start wherever you are.</h2>
+        <p>Explore an idea, find a resource or take a moment to imagine what your future could look like.</p>
+        <a class="button" href="#explore">Explore Her Path <span aria-hidden="true">&nbsp;→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home" style="color:#fff"><span class="brand-mark" aria-hidden="true" style="background:#c75b69">H</span>Her Path</a>
+      <p>Student concept prototype · No accounts or personal data are collected on this page.</p>
+    </div>
+  </footer>
+</body>
+</html>
